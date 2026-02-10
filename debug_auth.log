@@ -1,0 +1,5 @@
+[AUTH-DEBUG] 2026-02-06T18:43:01.809Z User ID: undefined, Role: viewer, Required: user:delete, Has: ["user:view","group:view","group:create","group:update"]
+[AUTH-DEBUG] 2026-02-06T18:43:14.421Z User ID: undefined, Role: viewer, Required: user:update, Has: ["user:view","group:view","group:create","group:update"]
+[AUTH-DEBUG] 2026-02-06T18:48:54.725Z User ID: undefined, Role: viewer, Required: user:update, Has: ["user:view","group:view","group:create","group:update"]
+[AUTH-DEBUG] 2026-02-06T18:49:00.607Z User ID: undefined, Role: viewer, Required: user:delete, Has: ["user:view","group:view","group:create","group:update"]
+[AUTH-DEBUG] 2026-02-09T08:04:14.853Z User ID: undefined, Role: viewer, Required: user:create, Has: ["user:view","group:view","group:create","group:update"]
