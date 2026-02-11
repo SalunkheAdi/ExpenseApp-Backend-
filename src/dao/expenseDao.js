@@ -6,10 +6,14 @@ const expenseDao = {
         return await newExpense.save();
     },
 
-    getExpensesByGroupId: async (groupId) => {
-        return await Expense.find({ groupId })
+    getExpensesByGroupId: async (groupId, sinceDate = null) => {
+        const query = { groupId };
+        if (sinceDate) {
+            query.date = { $gt: sinceDate };
+        }
+        return await Expense.find(query)
             .populate('paidBy', 'name email')
-            .populate('splitBetween', 'name email')
+            .populate('splits.user', 'name email')
             .sort({ date: -1 });
     }
 };

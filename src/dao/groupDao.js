@@ -73,6 +73,24 @@ const groupDao = {
             Group.countDocuments({ membersEmail: email }),
         ]);
         return { groups, totalCount };
+    },
+    settleGroup: async (groupId) => {
+        return await Group.findByIdAndUpdate(
+            groupId,
+            {
+                isSettled: true,
+                lastSettledAt: new Date(),
+                "paymentStatus.isPaid": true
+            },
+            { new: true }
+        );
+    },
+    unsettleGroup: async (groupId) => {
+        return await Group.findByIdAndUpdate(
+            groupId,
+            { isSettled: false },
+            { new: true }
+        );
     }
 };
 

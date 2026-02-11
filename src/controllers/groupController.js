@@ -1,5 +1,5 @@
-const { request } = require("express");
-const groupDao = require("../dao/groupdao");
+const groupDao = require("../dao/groupDao");
+const userDao = require("../dao/userDao");
 
 const groupController = {
 
@@ -7,6 +7,28 @@ const groupController = {
         try {
             const user = request.user;
             const { name, description, membersEmail, thumbnail } = request.body;
+
+            const userInfo = await userDao.findByEmail(user.email);
+            console.log(`[GROUP-CREATE-DEBUG] Request user email from JWT: ${user.email}`);
+            console.log(`[GROUP-CREATE-DEBUG] User info from DB: ${userInfo ? userInfo.email : 'NOT FOUND'}`);
+
+            if (!userInfo) {
+                console.log(`[GROUP-CREATE-DEBUG] ERROR: User not found in DB for email ${user.email}`);
+                return response.status(404).json({ message: "User not found" });
+            }
+
+            console.log(`[GROUP-CREATE-DEBUG] User credits: ${userInfo.credits}`);
+
+            // This is to ensure backward compatibility for already created users
+            // not having credits attribute.
+            if (userInfo.credits === undefined) {
+                userInfo.credits = 1;
+            }
+            if (Number(userInfo.credits) === 0) {
+                return response.status(400).json({
+                    message: 'You do not have enough credits to perform this operation'
+                });
+            }
 
             let allMembers = [user.email];
             if (membersEmail && Array.isArray(membersEmail)) {
@@ -27,8 +49,13 @@ const groupController = {
                 }
             });
 
-            return response.status(200).json({
-                message: 'Group created',
+            userInfo.credits -= 1;
+            await userInfo.save();
+
+            console.log(`[GROUP-CREATE-DEBUG] SUCCESS: Group created with ID ${newGroup._id}. Remaining credits: ${userInfo.credits}`);
+
+            response.status(201).json({
+                message: 'Group created successfully',
                 groupId: newGroup._id
             });
 

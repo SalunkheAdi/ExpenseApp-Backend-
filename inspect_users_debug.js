@@ -19,6 +19,7 @@ async function inspectUsers() {
             console.log(`User: ${user.email}`);
             console.log(`ID: ${user._id}`);
             console.log(`Role in DB: '${user.role}' (Type: ${typeof user.role})`);
+            console.log(`Credits: ${user.credits}`);
 
             const hasRoleInConfig = USER_ROLES.includes(user.role);
             console.log(`Role exists in userRoles configuration? ${hasRoleInConfig}`);

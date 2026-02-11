@@ -9,6 +9,8 @@ const groupRoutes = require('./src/routes/groupRoutes');
 const rbacRoutes = require('./src/routes/rbacRoutes');
 const cookieparser = require('cookie-parser');
 const cors = require('cors');
+const paymentsRoutes = require('./src/routes/paymentRoutes');
+const profileRoutes = require('./src/routes/profileRoutes');
 
 mongoose.connect(process.env.MONGO_URI) // mongoose 27017 default port
     .then(() => console.log('MongoDB Connected'))
@@ -35,6 +37,8 @@ app.use(cookieparser());//Middleware
 app.use('/auth', authRoutes);
 app.use('/groups', groupRoutes);
 app.use('/users', rbacRoutes);
+app.use('/payments', paymentsRoutes);
+app.use('/profile', profileRoutes);
 const expenseRoutes = require('./src/routes/expenseRoutes');
 app.use('/expenses', expenseRoutes);
 
